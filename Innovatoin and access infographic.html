@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RRD Innovation & Access 2025-26</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #073B4C;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 2.5rem;
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 0.6875rem;
+            top: 0.25rem;
+            bottom: 0;
+            width: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="max-w-7xl mx-auto p-4 md:p-8">
+
+        <header class="text-center my-8 md:my-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-[#073B4C] leading-tight">
+                Innovation <span class="text-[#118AB2]">&</span> Access
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                A 2025-2026 IFT Partnership Plan for Rolling Ridge ES, connecting our vision to our core goals.
+            </p>
+        </header>
+
+        <main class="space-y-16 md:space-y-24">
+
+            <section id="goals">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#118AB2]">Our Core Mandate: The 2027 SIP Goals</h2>
+                    <p class="mt-4 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+                        Our work is grounded in the two non-negotiable goals from our School Improvement Plan. All innovation and technology integration is in service of these measurable outcomes.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <div class="kpi-card md:col-span-1">
+                        <h3 class="text-xl font-bold text-[#073B4C] mb-4">Goal 1: Language Acquisition</h3>
+                        <div class="chart-container" style="height: 200px; max-height: 200px;">
+                            <canvas id="widaChart"></canvas>
+                        </div>
+                        <p class="mt-4 text-gray-600">
+                            Increase the number of ELs demonstrating proficiency as measured by the WIDA ACCESS Composite Score, building on our 2025 baseline.
+                        </p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <h3 class="text-xl font-bold text-[#073B4C] mb-4">Goal 2: School Climate (Behavior)</h3>
+                        <div class="flex-grow flex items-center justify-center">
+                            <span class="text-7xl font-extrabold text-[#FF6B6B]">50%</span>
+                        </div>
+                        <p class="mt-4 text-lg text-gray-600">
+                            Achieve a <span class="font-bold">50% decrease</span> in discipline referrals by June 2027 through PBIS and proactive engagement strategies.
+                        </p>
+                    </div>
+
+                    <div class="kpi-card">
+                        <h3 class="text-xl font-bold text-[#073B4C] mb-4">Goal 2: School Climate (Staff)</h3>
+                        <div class="flex-grow flex items-center justify-center">
+                            <span class="text-7xl font-extrabold text-[#06D6A0]">15%</span>
+                        </div>
+                        <p class="mt-4 text-lg text-gray-600">
+                            See a <span class="font-bold">10-15% increase</span> in positive responses on staff surveys related to student behavior and discipline.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="vision">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#118AB2]">Our Guiding Vision: The "Two Rhythms" Model</h2>
+                    <p class="mt-4 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+                        Inspired by the <span class="font-bold">#Innovationatitsfinest</span> philosophy, we meet our SIP goals by managing two critical rhythms: standards-based academic instruction and project-based innovation.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 md:p-10">
+                    <div class="grid grid-cols-1 md:grid-cols-11 gap-6 items-center">
+                        <div class="md:col-span-5 p-6 rounded-lg border-4 border-[#118AB2]">
+                            <h3 class="text-2xl font-bold text-center text-[#118AB2] mb-4">Academic Rhythm</h3>
+                            <ul class="list-disc list-outside pl-6 space-y-2 text-gray-700">
+                                <li>Standards-Based Instruction (Read Alouds, Mini-Lessons)</li>
+                                <li>Data-Driven Small Groups & Teacher-Led Conferences</li>
+                                <li>Structured "Playlists" with Required Standards</li>
+                                <li>Focus: Learning Progressions & Foundational Skills</li>
+                            </ul>
+                        </div>
+                        <div class="md:col-span-1 text-center">
+                            <span class="text-6xl font-bold text-[#FFD166]">+</span>
+                        </div>
+                        <div class="md:col-span-5 p-6 rounded-lg border-4 border-[#06D6A0]">
+                            <h3 class="text-2xl font-bold text-center text-[#06D6A0] mb-4">Innovation Rhythm</h3>
+                            <ul class="list-disc list-outside pl-6 space-y-2 text-gray-700">
+                                <li>Project-Based Learning (PBL) with Real-World Problems</li>
+                                <li>Student-Led Collaboration & MakerSpace Environments</li>
+                                <li>Voice, Choice, and Authentic Product Creation</li>
+                                <li>Focus: The 5C's (Collaboration, Creativity, etc.)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="text-center mt-8 text-lg text-gray-600 font-medium">
+                        This "both/and" model ensures we protect core instruction while providing authentic opportunities for student agency, creation, and collaboration.
+                    </p>
+                </div>
+            </section>
+
+            <section id="process">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#118AB2]">The Process: A Phased IFT Partnership</h2>
+                    <p class="mt-4 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+                        To build this vision, I will partner with you through a 4-phase coaching cycle. This is a non-evaluative, team-based approach to connect our vision to daily practice.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 md:p-10">
+                    <div class="relative">
+                        <div class="timeline-line bg-[#118AB2] opacity-20"></div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot bg-[#118AB2]">1</div>
+                            <h3 class="text-xl font-bold text-[#073B4C]">Phase 1 (Q1): "Observe & Plan"</h3>
+                            <p class="mt-2 text-gray-600">My role is to be a "partner in observation." I'll visit classrooms, listen during CLTs, and gather data to understand your current bright spots and biggest needs.</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-dot bg-[#FFD166] text-[#073B4C]">2</div>
+                            <h3 class="text-xl font-bold text-[#073B4C]">Phase 2 (Q2): "Design"</h3>
+                            <p class="mt-2 text-gray-600">We move from observation to active co-planning. We'll use the LCPS framework to design lessons, playlists, and projects that target Language Acquisition (SIP Goal 1).</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot bg-[#06D6A0]">3</div>
+                            <h3 class="text-xl font-bold text-[#073B4C]">Phase 3 (Q3): "Engage & Assess"</h3>
+                            <p class="mt-2 text-gray-600">We put our designs into action. I will model, co-teach, and explore how innovative engagement (like playlists) can serve as a PBIS strategy, directly supporting School Climate (SIP Goal 2).</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot bg-[#FF6B6B]">4</div>
+                            <h3 class="text-xl font-bold text-[#073B4C]">Phase 4 (Q4): "Reflect & Respond"</h3>
+                            <p class="mt-2 text-gray-600">We celebrate our wins, reflect on data (both academic and behavioral), and build sustainable templates and structures to carry our new practices into the next school year.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="players">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#118AB2]">The Key Players: Building Our Networks</h2>
+                    <p class="mt-4 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+                        This work is impossible in isolation. The entire model is built on strengthening two key networks: Teacher Networks (our process) and Student Networks (our product).
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-2xl font-bold text-center text-[#073B4C] mb-4">Teacher Network Focus</h3>
+                        <p class="text-center text-gray-600 mb-6">Driven by CLTs and co-planning, we build trust and efficiency.</p>
+                        <div class="chart-container">
+                            <canvas id="teacherNetworkChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-2xl font-bold text-center text-[#073B4C] mb-4">Student Network Focus (The 5C's)</h3>
+                        <p class="text-center text-gray-600 mb-6">Students move from consumption to creation, solving real problems.</p>
+                        <div class="chart-container">
+                            <canvas id="studentNetworkChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="impact">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[#118AB2]">The Impact: Connecting Action to Outcomes</h2>
+                    <p class="mt-4 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+                        This infographic shows a complete loop. Our innovative vision and structured IFT process directly empower our networks to achieve our mandated school-wide goals.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 md:p-10">
+                    <div class="flex flex-col md:flex-row items-center justify-around space-y-6 md:space-y-0 md:space-x-6 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="p-5 rounded-lg bg-gray-100">
+                                <h4 class="text-lg font-bold text-[#073B4C]">THE VISION</h4>
+                                <p class="text-gray-600">#Innovationatitsfinest</p>
+                                <h4 class="text-lg font-bold text-[#073B4C] mt-2">THE PROCESS</h4>
+                                <p class="text-gray-600">4-Phase IFT Plan</p>
+                            </div>
+                        </div>
+                        <div class="text-6xl font-bold text-[#FFD166] transform rotate-90 md:rotate-0">→</div>
+                        <div class="flex flex-col items-center">
+                            <div class="p-5 rounded-lg bg-gray-100">
+                                <h4 class="text-lg font-bold text-[#073B4C]">THE ACTIONS</h4>
+                                <p class="text-gray-600">Empowered Teacher Networks</p>
+                                <p class="text-gray-600">Empowered Student Networks</p>
+                            </div>
+                        </div>
+                         <div class="text-6xl font-bold text-[#FFD166] transform rotate-90 md:rotate-0">→</div>
+                        <div class="flex flex-col items-center">
+                            <div class="p-5 rounded-lg bg-gray-100">
+                                <h4 class="text-lg font-bold text-[#073B4C]">THE OUTCOMES</h4>
+                                <p class="text-gray-600 font-medium text-[#06D6A0]">Increased Language Acquisition</p>
+                                <p class="text-gray-600 font-medium text-[#FF6B6B]">Improved School Climate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 md:mt-24 py-8 border-t border-gray-300">
+            <p class="text-gray-500">M. Harbert | IFT | Rolling Ridge Elementary 2025-2026</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            const sharedTooltipOptions = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        },
+                        backgroundColor: '#073B4C',
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 12 },
+                        padding: 10,
+                        cornerRadius: 4
+                    }
+                }
+            };
+            
+            const wrapLabels = (labels, maxWidth = 16) => {
+                return labels.map(label => {
+                    if (typeof label === 'string' && label.length > maxWidth) {
+                        const words = label.split(' ');
+                        const lines = [];
+                        let currentLine = '';
+                        words.forEach(word => {
+                            if ((currentLine + ' ' + word).trim().length > maxWidth) {
+                                lines.push(currentLine.trim());
+                                currentLine = word;
+                            } else {
+                                currentLine = (currentLine + ' ' + word).trim();
+                            }
+                        });
+                        lines.push(currentLine.trim());
+                        return lines;
+                    }
+                    return label;
+                });
+            };
+
+            const widaCtx = document.getElementById('widaChart')?.getContext('2d');
+            if (widaCtx) {
+                new Chart(widaCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Proficient (2025)', 'Developing/Emerging'],
+                        datasets: [{
+                            data: [11, 89],
+                            backgroundColor: ['#06D6A0', '#118AB2'],
+                            borderColor: '#f8fafc',
+                            borderWidth: 4,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: { size: 12 },
+                                    color: '#073B4C'
+                                }
+                            },
+                            tooltip: sharedTooltipOptions.plugins.tooltip
+                        }
+                    }
+                });
+            }
+
+            const teacherRadarCtx = document.getElementById('teacherNetworkChart')?.getContext('2d');
+            if (teacherRadarCtx) {
+                new Chart(teacherRadarCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: wrapLabels(['Data-Driven Decisions', 'Collaborative Planning', 'Shared Resources', 'Efficiency & Impact', 'Innovative Risk-Taking']),
+                        datasets: [{
+                            label: 'Teacher Network Focus',
+                            data: [5, 5, 4, 4, 3],
+                            fill: true,
+                            backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                            borderColor: '#FF6B6B',
+                            pointBackgroundColor: '#FF6B6B',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: '#FF6B6B'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: sharedTooltipOptions.plugins.tooltip
+                        },
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 5,
+                                grid: { color: '#d1d5db' },
+                                angleLines: { color: '#d1d5db' },
+                                pointLabels: {
+                                    font: { size: 12, weight: '600' },
+                                    color: '#073B4C'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const studentRadarCtx = document.getElementById('studentNetworkChart')?.getContext('2d');
+            if (studentRadarCtx) {
+                new Chart(studentRadarCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Collaboration', 'Communication', 'Critical Thinking', 'Creativity', 'Citizenship'],
+                        datasets: [{
+                            label: 'Student 5C Focus',
+                            data: [5, 4, 4, 5, 3],
+                            fill: true,
+                            backgroundColor: 'rgba(255, 209, 102, 0.2)',
+                            borderColor: '#FFD166',
+                            pointBackgroundColor: '#FFD166',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: '#FFD166'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: sharedTooltipOptions.plugins.tooltip
+                        },
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 5,
+                                grid: { color: '#d1d5db' },
+                                angleLines: { color: '#d1d5db' },
+                                pointLabels: {
+                                    font: { size: 14, weight: '600' },
+                                    color: '#073B4C'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
